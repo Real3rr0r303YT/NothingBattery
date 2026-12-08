@@ -27,6 +27,8 @@
     <string name="label_power">Leistung</string>
     <string name="label_charge">Ladung</string>
     <string name="label_capacity">Gesch. Kapazität</string>
+    <string name="label_time_to_full">Voll in</string>
+    <string name="label_time_left">Restlaufzeit</string>
     <string name="label_cycles">Zyklen</string>
     <string name="label_technology">Technologie</string>
     <string name="label_current_history">Strom · letzte 60 s</string>

@@ -58,4 +58,26 @@ class BatteryMathTest {
         assertEquals(BatteryHealth.OVERHEAT, BatteryMath.health(BatteryMath.HEALTH_OVERHEAT))
         assertEquals(BatteryHealth.UNKNOWN, BatteryMath.health(-1))
     }
+
+    @Test fun `time to full uses missing charge over charge current`() {
+        // 2500 of 5000 mAh at +1500 mA -> 100 min
+        assertEquals(100, BatteryMath.minutesRemaining(2500, 5000, 1500))
+    }
+
+    @Test fun `time left uses remaining charge over discharge current`() {
+        // 3000 mAh at -600 mA -> 300 min
+        assertEquals(300, BatteryMath.minutesRemaining(3000, null, -600))
+    }
+
+    @Test fun `time estimate is null when it cannot be trusted`() {
+        assertNull(BatteryMath.minutesRemaining(null, 5000, 1500))
+        assertNull(BatteryMath.minutesRemaining(2500, 5000, 5))
+        assertNull(BatteryMath.minutesRemaining(2500, null, 1500))
+        assertNull(BatteryMath.minutesRemaining(4000, null, -20)) // 200 h
+    }
+
+    @Test fun `hours and minutes are formatted with padded minutes`() {
+        assertEquals("1:42", BatteryMath.formatHoursMinutes(102))
+        assertEquals("0:05", BatteryMath.formatHoursMinutes(5))
+    }
 }

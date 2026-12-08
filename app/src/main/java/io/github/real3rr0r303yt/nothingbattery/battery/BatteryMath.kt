@@ -88,4 +88,24 @@ object BatteryMath {
         if (chargeMah == null || levelPercent < 20) return null
         return (chargeMah * 100f / levelPercent).roundToInt()
     }
+
+    /** Below this current the estimate jumps around too much to be useful. */
+    private const val MIN_ESTIMATE_CURRENT_MA = 20
+
+    /** Longest estimate worth showing (two days); anything above is noise. */
+    private const val MAX_ESTIMATE_MINUTES = 48 * 60
+
+    /**
+     * Minutes until full (charging, current > 0) or until empty (current < 0),
+     * from the charge counter and the extrapolated capacity. Null when unknown.
+     */
+    fun minutesRemaining(chargeMah: Int?, capacityMah: Int?, currentMa: Int?): Int? {
+        if (chargeMah == null || currentMa == null || abs(currentMa) < MIN_ESTIMATE_CURRENT_MA) return null
+        val mah = if (currentMa > 0) (capacityMah ?: return null) - chargeMah else chargeMah
+        val minutes = (mah.coerceAtLeast(0) * 60f / abs(currentMa)).roundToInt()
+        return minutes.takeIf { it <= MAX_ESTIMATE_MINUTES }
+    }
+
+    /** 102 → "1:42". */
+    fun formatHoursMinutes(minutes: Int): String = "%d:%02d".format(minutes / 60, minutes % 60)
 }
