@@ -33,6 +33,8 @@
     <string name="label_power">Power</string>
     <string name="label_charge">Charge</string>
     <string name="label_capacity">Est. capacity</string>
+    <string name="label_time_to_full">Full in</string>
+    <string name="label_time_left">Time left</string>
     <string name="label_cycles">Cycles</string>
     <string name="label_technology">Technology</string>
     <string name="label_current_history">Current · last 60 s</string>

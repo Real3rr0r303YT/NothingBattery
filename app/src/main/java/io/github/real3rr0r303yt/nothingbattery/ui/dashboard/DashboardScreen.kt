@@ -47,6 +47,7 @@ import io.github.real3rr0r303yt.nothingbattery.BuildConfig
 import io.github.real3rr0r303yt.nothingbattery.Links
 import io.github.real3rr0r303yt.nothingbattery.R
 import io.github.real3rr0r303yt.nothingbattery.battery.BatteryHealth
+import io.github.real3rr0r303yt.nothingbattery.battery.BatteryMath
 import io.github.real3rr0r303yt.nothingbattery.battery.BatteryState
 import io.github.real3rr0r303yt.nothingbattery.battery.ChargeLimitPolicy
 import io.github.real3rr0r303yt.nothingbattery.battery.ChargeStatus
@@ -208,6 +209,10 @@ private fun LimitBanner(indicator: LimitIndicator, limit: Int) {
 private fun StatsGrid(b: BatteryState) {
     val na = stringResource(R.string.value_na)
     val tiles = buildList {
+        b.minutesRemaining?.let {
+            val label = if (b.status == ChargeStatus.CHARGING) R.string.label_time_to_full else R.string.label_time_left
+            add(Tile(stringResource(label), BatteryMath.formatHoursMinutes(it), "h"))
+        }
         add(Tile(stringResource(R.string.label_health), stringResource(b.health.label), null, b.health.isProblem))
         add(Tile(stringResource(R.string.label_temperature), fmt("%.1f", b.temperatureC), "°C", b.temperatureC >= HOT_CELSIUS))
         add(Tile(stringResource(R.string.label_voltage), b.voltageMv.toString(), "mV"))

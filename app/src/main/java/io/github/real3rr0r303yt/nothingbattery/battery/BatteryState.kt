@@ -29,6 +29,13 @@ data class BatteryState(
 
     /** Rough full-charge capacity extrapolated from the charge counter. */
     val estimatedCapacityMah: Int? get() = BatteryMath.estimateCapacityMah(chargeCounterMah, levelPercent)
+
+    /** Minutes until full while charging, until empty while discharging. */
+    val minutesRemaining: Int? get() = when (status) {
+        ChargeStatus.CHARGING -> BatteryMath.minutesRemaining(chargeCounterMah, estimatedCapacityMah, currentMa?.takeIf { it > 0 })
+        ChargeStatus.DISCHARGING, ChargeStatus.NOT_CHARGING -> BatteryMath.minutesRemaining(chargeCounterMah, null, currentMa?.takeIf { it < 0 })
+        else -> null
+    }
 }
 
 enum class ChargeStatus(@StringRes val label: Int) {

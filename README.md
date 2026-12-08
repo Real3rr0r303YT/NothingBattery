@@ -18,6 +18,7 @@ deep black, pure white, red accents and dot-matrix type.
 ## Features (v0.1.0)
 
 - **Live battery monitor** (native `BatteryManager`, refreshed every second)
+- **Time to full / time left** – estimated from the live current and the charge counter, shown as `h:mm`
   - Level (%), status (charging / discharging / full) and power source (AC / USB / wireless / dock)
   - Health, temperature (°C), voltage (mV), current (mA) and power (W)
   - Charge counter (mAh), estimated full capacity, cycle count (Android 14+), technology
