@@ -26,6 +26,8 @@ deep black, pure white, red accents and dot-matrix type.
   - Dot ring shows the limit as a red marker; a banner appears when approaching / reaching it
   - Optional notification ("Notify me") via a tiny offline foreground service — one alert per
     charging session, re-armed after unplugging, restored after reboot
+- **Overheat warning** — with "Notify me" on, one alert when the battery reaches **42 °C** while charging;
+  re-armed once it cools 3 °C or you unplug
 - **Dot-matrix dashboard** — hand-drawn 5×7 dot font (no bundled or downloaded fonts),
   dot ring gauge and a 60-second current graph
 - **Home screen widget** — battery level as a 40-dot ring with the percentage in dot-matrix digits,

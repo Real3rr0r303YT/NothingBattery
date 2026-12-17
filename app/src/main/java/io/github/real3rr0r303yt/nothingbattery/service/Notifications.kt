@@ -26,6 +26,7 @@ object Notifications {
     const val CHANNEL_ALERT = "limit_alert"
     const val ID_MONITOR = 1
     const val ID_ALERT = 2
+    const val ID_HEAT = 3
 
     private const val RED = 0xFFD71921.toInt()
 
@@ -72,6 +73,22 @@ object Notifications {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
+
+    @SuppressLint("MissingPermission") // guarded by canPost()
+    fun postTooHot(context: Context, temperatureC: Float) {
+        if (!canPost(context)) return
+        val notification = NotificationCompat.Builder(context, CHANNEL_ALERT)
+            .setSmallIcon(R.drawable.ic_stat_battery)
+            .setContentTitle(context.getString(R.string.notif_heat_title, temperatureC))
+            .setContentText(context.getString(R.string.notif_heat_text))
+            .setContentIntent(openApp(context))
+            .setAutoCancel(true)
+            .setColor(RED)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .build()
+        NotificationManagerCompat.from(context).notify(ID_HEAT, notification)
+    }
 
     @SuppressLint("MissingPermission") // guarded by canPost()
     fun postLimitReached(context: Context, limit: Int, level: Int) {

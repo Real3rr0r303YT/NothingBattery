@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import io.github.real3rr0r303yt.nothingbattery.battery.BatteryMonitor
 import io.github.real3rr0r303yt.nothingbattery.battery.ChargeStatus
 import io.github.real3rr0r303yt.nothingbattery.battery.ChargeLimitPolicy
+import io.github.real3rr0r303yt.nothingbattery.battery.HeatPolicy
 import io.github.real3rr0r303yt.nothingbattery.settings.SettingsStore
 import io.github.real3rr0r303yt.nothingbattery.widget.BatteryWidget
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +31,7 @@ class ChargeGuardService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var armed = true
+    private var heatArmed = true
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -53,6 +55,9 @@ class ChargeGuardService : Service() {
                 }
                 if (!battery.isPlugged) Notifications.cancelAlert(this@ChargeGuardService)
                 armed = decision.armed
+                val heat = HeatPolicy.evaluate(battery.temperatureC, battery.isPlugged, heatArmed)
+                if (heat.notify) Notifications.postTooHot(this@ChargeGuardService, battery.temperatureC)
+                heatArmed = heat.armed
 
                 // Refresh the silent ongoing notification only when something visible changes.
                 val key = MonitorKey(s.chargeLimit, battery.levelPercent, battery.status, battery.currentMa?.div(50))
